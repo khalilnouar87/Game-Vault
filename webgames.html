@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎮 Game Vault · Ultimate Collection</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="webgames.css" />
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header id="pageHeader">
+    <div class="header-content">
+      <h1><i class="fas fa-dice-d6"></i> Game Vault</h1>
+      <p class="subhead">curated walkthrough collection · 2026</p>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn-theme"><i class="fas fa-moon"></i> <span>Dark</span></button>
+        <button id="exportBtn" class="btn-export"><i class="fas fa-download"></i> Export</button>
+        <button id="importBtn" class="btn-import"><i class="fas fa-upload"></i> Import</button>
+        <input type="file" id="fileInput" accept=".json" style="display:none" />
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== STATS DASHBOARD ===== -->
+  <section class="stats-dashboard" id="statsDashboard">
+    <div class="stat-card"><span>🎮</span> <span class="stat-value" id="totalGames">0</span> <span class="stat-label">Games</span></div>
+    <div class="stat-card"><span>⭐</span> <span class="stat-value" id="avgRating">0.0</span> <span class="stat-label">Avg Rating</span></div>
+    <div class="stat-card"><span>🏆</span> <span class="stat-value" id="perfectGames">0</span> <span class="stat-label">Perfect (5★)</span></div>
+    <div class="stat-card"><span>✅</span> <span class="stat-value" id="completedGames">0</span> <span class="stat-label">Completed</span></div>
+    <div class="stat-card"><span>⏳</span> <span class="stat-value" id="playingGames">0</span> <span class="stat-label">Playing</span></div>
+  </section>
+
+  <!-- ===== TOOLBAR ===== -->
+  <div class="toolbar">
+    <div class="left-tools">
+      <div class="search-wrap">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="searchInput" placeholder="Search games..." />
+      </div>
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="5">5★</button>
+        <button class="filter-btn" data-filter="4">4★+</button>
+        <button class="filter-btn" data-filter="playing">Playing</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+    </div>
+    <div class="right-tools">
+      <button id="addGameBtn" class="btn-add"><i class="fas fa-plus-circle"></i> Add Game</button>
+      <button id="resetBtn" class="btn-reset"><i class="fas fa-undo-alt"></i> Reset</button>
+      <button id="randomGameBtn" class="btn-random"><i class="fas fa-shuffle"></i> Random</button>
+      <button id="viewToggle" class="btn-view"><i class="fas fa-list"></i></button>
+    </div>
+  </div>
+
+  <!-- ===== ADD GAME MODAL ===== -->
+  <div id="addGameModal" class="modal">
+    <div class="modal-content glass" style="max-width: 480px;">
+      <span class="close" id="closeAddModal">&times;</span>
+      <div class="modal-body">
+        <h2 style="margin-bottom: 20px; color: var(--accent-gold);"><i class="fas fa-plus-circle"></i> Add New Game</h2>
+        <form id="addGameForm">
+          <div style="margin-bottom: 16px; text-align: left;">
+            <label style="display: block; margin-bottom: 6px; font-weight: 500;">Game Name *</label>
+            <input type="text" id="newGameName" placeholder="e.g., Cyberpunk 2077" required style="width:100%; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); font-size: 15px;" />
+          </div>
+          <div style="margin-bottom: 16px; text-align: left;">
+            <label style="display: block; margin-bottom: 6px; font-weight: 500;">Image URL *</label>
+            <input type="text" id="newGameImg" placeholder="e.g., pic/cyberpunk.jpg" required style="width:100%; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); font-size: 15px;" />
+          </div>
+          <div style="margin-bottom: 16px; text-align: left;">
+            <label style="display: block; margin-bottom: 6px; font-weight: 500;">Walkthrough Link (optional)</label>
+            <input type="text" id="newGameLink" placeholder="e.g., CHARACTERS/CYBERPUNK/cyberpunk.html" style="width:100%; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); font-size: 15px;" />
+          </div>
+          <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 8px;">
+            <button type="button" id="cancelAddBtn" class="btn-secondary">Cancel</button>
+            <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Add Game</button>
+          </div>
+        </form>
+        <div id="generatedCode" style="margin-top: 20px; display: none; background: var(--bg-card); padding: 16px; border-radius: 12px; border: 1px solid var(--accent-gold); text-align: left;">
+          <p style="color: var(--accent-gold); font-weight: 600; margin-bottom: 8px;"><i class="fas fa-code"></i> Generated Code (copy this):</p>
+          <pre id="codeOutput" style="background: #0a0a0c; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 12px; color: #aaf; white-space: pre-wrap; word-break: break-all;"></pre>
+          <button id="copyCodeBtn" class="btn-primary" style="margin-top: 10px; width: 100%;"><i class="fas fa-copy"></i> Copy Code</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== GALLERY ===== -->
+  <main class="gallery grid-view" id="galleryContainer"></main>
+
+  <!-- ===== RANDOM GAME MODAL ===== -->
+  <div id="randomGameModal" class="modal">
+    <div class="modal-content glass">
+      <span class="close">&times;</span>
+      <div class="modal-body">
+        <div class="modal-image-wrapper">
+          <img id="randomGameImg" src="" alt="game cover" />
+        </div>
+        <h2 id="randomGameName">Game Title</h2>
+        <p id="randomGameMsg" class="modal-tag">✨ today's suggestion</p>
+        <div class="modal-actions">
+          <button id="goToGameBtn" class="btn-primary"><i class="fas fa-external-link-alt"></i> Open</button>
+          <button id="reselectBtn" class="btn-secondary"><i class="fas fa-sync-alt"></i> Reselect</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST CONTAINER ===== -->
+  <div id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
